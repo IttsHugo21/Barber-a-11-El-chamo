@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Chamo Barber Shop | Barbería en Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+        }
+        h1, h2, h3, .font-oswald {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .gold-accent { color: #d4af37; }
+        .bg-gold { background-color: #d4af37; }
+        .border-gold { border-color: #d4af37; }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Modal styling */
+        .legal-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-black/90 border-b border-white/10 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold gold-accent tracking-tighter">EL CHAMO <span class="text-white">BARBER SHOP</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="hover:text-[#d4af37] transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-[#d4af37] transition-colors">Servicios</a>
+                    <a href="#contacto" class="hover:text-[#d4af37] transition-colors">Contacto</a>
+                    <a href="#reserva" class="bg-gold text-black px-4 py-2 rounded-sm font-bold hover:bg-yellow-600 transition-all">RESERVAR CITA</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-b border-white/10 px-4 py-4 space-y-4">
+            <a href="#inicio" class="block text-lg hover:text-[#d4af37]">Inicio</a>
+            <a href="#servicios" class="block text-lg hover:text-[#d4af37]">Servicios</a>
+            <a href="#contacto" class="block text-lg hover:text-[#d4af37]">Contacto</a>
+            <a href="#reserva" class="block bg-gold text-black px-4 py-2 text-center rounded-sm font-bold">RESERVAR CITA</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient h-screen flex items-center justify-center pt-20">
+        <div class="text-center px-4">
+            <div class="mb-4 inline-block bg-gold text-black px-3 py-1 text-sm font-bold tracking-widest uppercase">Estilo y Tradición en Zaragoza</div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">EL CHAMO <span class="gold-accent underline decoration-white/20">BARBERIA</span></h1>
+            <p class="text-xl md:text-2xl max-w-2xl mx-auto mb-10 text-gray-300 font-light">
+                Más que un corte de pelo, una experiencia de caballero. Cortes clásicos, modernos y cuidado de barba experto.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#reserva" class="bg-gold text-black px-8 py-4 text-lg font-bold rounded-sm hover:scale-105 transition-transform">PEDIR CITA AHORA</a>
+                <a href="tel:634870164" class="border-2 border-white text-white px-8 py-4 text-lg font-bold rounded-sm hover:bg-white hover:text-black transition-all">
+                    <i class="fas fa-phone-alt mr-2"></i> 634 87 01 64
+                </a>
+            </div>
+            <div class="mt-12 flex justify-center items-center gap-2">
+                <div class="flex text-yellow-400">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="text-gray-400">4,7 (51 reseñas en Google)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Rápida -->
+    <section class="bg-[#111] py-16">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center border-r border-white/5 last:border-0 p-6">
+                <i class="fas fa-map-marker-alt text-4xl gold-accent mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Ubicación</h3>
+                <p class="text-gray-400">Av. de San José, 173<br>50007 Zaragoza</p>
+            </div>
+            <div class="text-center border-r border-white/5 last:border-0 p-6">
+                <i class="fas fa-clock text-4xl gold-accent mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Horario</h3>
+                <p class="text-gray-400">Lunes a Viernes: 10:00 - 20:30<br>Sábados: 09:30 - 15:00</p>
+            </div>
+            <div class="text-center border-r border-white/5 last:border-0 p-6">
+                <i class="fas fa-phone-alt text-4xl gold-accent mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Contacto</h3>
+                <p class="text-gray-400">634 87 01 64<br>WhatsApp disponible</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Nuestros Servicios</h2>
+                <div class="w-24 h-1 bg-gold mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="bg-[#151515] p-8 border border-white/5 hover:border-gold/50 transition-all group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-cut text-4xl group-hover:gold-accent transition-colors"></i>
+                        <span class="text-2xl font-bold gold-accent">15€</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Corte de Pelo</h3>
+                    <p class="text-gray-400">Corte a tijera o máquina, incluye lavado y peinado con productos premium.</p>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="bg-[#151515] p-8 border border-white/5 hover:border-gold/50 transition-all group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-user-tie text-4xl group-hover:gold-accent transition-colors"></i>
+                        <span class="text-2xl font-bold gold-accent">20€</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Corte + Barba</h3>
+                    <p class="text-gray-400">El servicio completo. Diseño de barba con toalla caliente y corte de cabello personalizado.</p>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="bg-[#151515] p-8 border border-white/5 hover:border-gold/50 transition-all group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-id-badge text-4xl group-hover:gold-accent transition-colors"></i>
+                        <span class="text-2xl font-bold gold-accent">10€</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Arreglo de Barba</h3>
+                    <p class="text-gray-400">Perfilado, hidratación y recorte para que tu barba luzca impecable.</p>
+                </div>
+                <!-- Servicio 4 -->
+                <div class="bg-[#151515] p-8 border border-white/5 hover:border-gold/50 transition-all group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-child text-4xl group-hover:gold-accent transition-colors"></i>
+                        <span class="text-2xl font-bold gold-accent">12€</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Corte Infantil</h3>
+                    <p class="text-gray-400">Para los más pequeños de la casa (hasta 12 años). Paciencia y estilo.</p>
+                </div>
+                <!-- Servicio 5 -->
+                <div class="bg-[#151515] p-8 border border-white/5 hover:border-gold/50 transition-all group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-magic text-4xl group-hover:gold-accent transition-colors"></i>
+                        <span class="text-2xl font-bold gold-accent">8€</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Cejas / Dibujos</h3>
+                    <p class="text-gray-400">Detalles que marcan la diferencia. Perfilado de cejas o diseños con máquina.</p>
+                </div>
+                <!-- Servicio 6 -->
+                <div class="bg-[#151515] p-8 border border-white/5 hover:border-gold/50 transition-all group">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fas fa-hot-tub text-4xl group-hover:gold-accent transition-colors"></i>
+                        <span class="text-2xl font-bold gold-accent">18€</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Afeitado Tradicional</h3>
+                    <p class="text-gray-400">Afeitado clásico a navaja con toallas calientes y bálsamos relajantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reserva y Mapa -->
+    <section id="reserva" class="py-24 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <!-- Formulario -->
+            <div class="bg-[#111] p-8 rounded-lg shadow-2xl border border-white/10">
+                <h2 class="text-3xl font-bold mb-8">Reserva tu cita</h2>
+                <form id="booking-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold mb-2">NOMBRE COMPLETO</label>
+                            <input type="text" required class="w-full bg-[#1a1a1a] border border-white/20 p-3 focus:border-gold outline-none text-white transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">TELÉFONO</label>
+                            <input type="tel" required class="w-full bg-[#1a1a1a] border border-white/20 p-3 focus:border-gold outline-none text-white transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">SERVICIO</label>
+                        <select class="w-full bg-[#1a1a1a] border border-white/20 p-3 focus:border-gold outline-none text-white transition-colors">
+                            <option>Corte de Pelo</option>
+                            <option>Corte + Barba</option>
+                            <option>Arreglo de Barba</option>
+                            <option>Afeitado Tradicional</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold mb-2">FECHA</label>
+                            <input type="date" required class="w-full bg-[#1a1a1a] border border-white/20 p-3 focus:border-gold outline-none text-white transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">HORA</label>
+                            <input type="time" required class="w-full bg-[#1a1a1a] border border-white/20 p-3 focus:border-gold outline-none text-white transition-colors">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-gold text-black font-bold py-4 hover:bg-yellow-600 transition-colors uppercase tracking-widest">Enviar Solicitud de Reserva</button>
+                    <p class="text-xs text-gray-500 text-center">Te confirmaremos la cita por WhatsApp o teléfono en breve.</p>
+                </form>
+            </div>
+
+            <!-- Ubicación -->
+            <div id="contacto">
+                <h2 class="text-3xl font-bold mb-4 uppercase">¿DÓNDE ESTAMOS?</h2>
+                <p class="text-gray-400 mb-8">Nos encontramos en el corazón del barrio de San José. ¡Ven a visitarnos!</p>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-map-marker-alt mt-1 gold-accent"></i>
+                        <span>Av. de San José, 173, 50007 Zaragoza</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-phone-alt mt-1 gold-accent"></i>
+                        <span>634 87 01 64</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-envelope mt-1 gold-accent"></i>
+                        <span>elchamobarber@gmail.com</span>
+                    </div>
+                </div>
+
+                <div class="h-[400px] w-full rounded-lg overflow-hidden border-2 border-white/10">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.8687271810143!2d-0.875323!3d41.63604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd59151525a7a7bb%3A0xe7f9a2322303f27b!2sAv.%20de%20San%20Jos%C3%A9%2C%20173%2C%2050007%20Zaragoza!5e0!3m2!1ses!2ses!4v1700000000000" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div>
+                    <span class="text-xl font-bold gold-accent">EL CHAMO <span class="text-white">BARBER SHOP</span></span>
+                    <p class="text-sm text-gray-500 mt-2">© 2024 - Todos los derechos reservados.</p>
+                </div>
+                <div class="flex gap-6 text-2xl">
+                    <a href="#" class="hover:text-gold transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-gold transition-colors"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-gold transition-colors"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 text-xs text-gray-500">
+                    <button onclick="toggleModal('legal-notice')" class="hover:text-white underline transition-colors">Aviso Legal</button>
+                    <button onclick="toggleModal('privacy-policy')" class="hover:text-white underline transition-colors">Privacidad</button>
+                    <button onclick="toggleModal('cookies-policy')" class="hover:text-white underline transition-colors">Cookies</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Banner Cookies -->
+    <div id="cookies-banner" class="fixed bottom-0 left-0 w-full bg-[#111] border-t-2 border-gold p-4 z-[999] shadow-2xl flex flex-col md:flex-row items-center justify-center gap-4 transform transition-transform duration-500">
+        <p class="text-sm text-center md:text-left">Utilizamos cookies propias y de terceros para mejorar tu experiencia y servicios. Al continuar navegando, aceptas su uso.</p>
+        <div class="flex gap-2">
+            <button onclick="acceptCookies()" class="bg-gold text-black px-6 py-2 text-xs font-bold uppercase">Aceptar</button>
+            <button onclick="toggleModal('cookies-policy')" class="text-xs text-gray-400 hover:text-white">Más información</button>
+        </div>
+    </div>
+
+    <!-- MODAL AVISO LEGAL -->
+    <div id="legal-notice" class="legal-modal">
+        <div class="max-w-3xl mx-auto bg-[#1a1a1a] p-8 relative">
+            <button onclick="toggleModal('legal-notice')" class="absolute top-4 right-4 text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 gold-accent">AVISO LEGAL</h2>
+            <div class="space-y-4 text-gray-300 text-sm leading-relaxed">
+                <p><strong>1. Datos Identificativos:</strong> En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, se reflejan los siguientes datos: El titular de esta web es El Chamo Barber Shop, con domicilio en Av. de San José, 173, 50007 Zaragoza.</p>
+                <p><strong>2. Usuarios:</strong> El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas.</p>
+                <p><strong>3. Uso del Portal:</strong> Este portal proporciona el acceso a multitud de informaciones, servicios o datos en Internet pertenecientes a El Chamo Barber Shop o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+                <p><strong>4. Propiedad Intelectual:</strong> Todos los contenidos de la web (textos, logos, imágenes, etc.) están protegidos por derechos de propiedad intelectual.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PRIVACIDAD -->
+    <div id="privacy-policy" class="legal-modal">
+        <div class="max-w-3xl mx-auto bg-[#1a1a1a] p-8 relative">
+            <button onclick="toggleModal('privacy-policy')" class="absolute top-4 right-4 text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 gold-accent">POLÍTICA DE PRIVACIDAD</h2>
+            <div class="space-y-4 text-gray-300 text-sm leading-relaxed">
+                <p><strong>Responsable:</strong> El Chamo Barber Shop.</p>
+                <p><strong>Finalidad:</strong> Gestión de citas previas, atención de consultas y envío de información comercial relacionada con nuestros servicios si el usuario lo solicita.</p>
+                <p><strong>Legitimación:</strong> Consentimiento del interesado mediante el envío de formularios de contacto o reserva.</p>
+                <p><strong>Destinatarios:</strong> No se cederán datos a terceros, salvo obligación legal.</p>
+                <p><strong>Derechos:</strong> Acceso, rectificación, supresión y otros derechos explicados en la información adicional que puede solicitar en nuestro local físico.</p>
+                <p>Los datos recogidos en el formulario de reserva se tratarán exclusivamente para la gestión de la cita en la barbería.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COOKIES -->
+    <div id="cookies-policy" class="legal-modal">
+        <div class="max-w-3xl mx-auto bg-[#1a1a1a] p-8 relative">
+            <button onclick="toggleModal('cookies-policy')" class="absolute top-4 right-4 text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 gold-accent">POLÍTICA DE COOKIES</h2>
+            <div class="space-y-4 text-gray-300 text-sm leading-relaxed">
+                <p>Este sitio web utiliza cookies para mejorar la experiencia de navegación del usuario. Las cookies son pequeños archivos de texto que se almacenan en su navegador cuando visita cualquier página web.</p>
+                <p><strong>Tipos de cookies que utilizamos:</strong></p>
+                <ul class="list-disc pl-5">
+                    <li><strong>Técnicas:</strong> Necesarias para el correcto funcionamiento de la web.</li>
+                    <li><strong>Analíticas:</strong> Nos permiten cuantificar el número de usuarios y realizar la medición y análisis estadístico del uso que hacen los usuarios de la web.</li>
+                </ul>
+                <p>Usted puede restringir, bloquear o borrar las cookies de este sitio web utilizando su navegador. Cada navegador tiene una configuración distinta.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Menú Móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Modales Legales
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            if (modal.style.display === 'block') {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            } else {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Gestión Cookies
+        function acceptCookies() {
+            document.getElementById('cookies-banner').style.transform = 'translateY(100%)';
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        window.onload = () => {
+            if (localStorage.getItem('cookiesAccepted')) {
+                document.getElementById('cookies-banner').style.display = 'none';
+            }
+        }
+
+        // Formulario de Reserva (Simulación)
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const message = "¡Gracias por tu solicitud! Nos pondremos en contacto contigo en los próximos minutos para confirmar tu cita.";
+            
+            // Crear notificación visual personalizada
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-10 left-1/2 -translate-x-1/2 bg-green-600 text-white p-6 rounded-lg shadow-2xl z-[9999] text-center border-2 border-white';
+            notification.innerHTML = `<h4 class="font-bold text-xl mb-2">SOLICITUD ENVIADA</h4><p>${message}</p>`;
+            document.body.appendChild(notification);
+            
+            this.reset();
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        });
+
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target.className === 'legal-modal') {
+                event.target.style.display = "none";
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
